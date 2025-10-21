@@ -2,13 +2,27 @@ package com.java.gustavo.application;
 
 import com.java.gustavo.entities.Pessoa;
 
+import javax.persistence.EntityManager;
+import javax.persistence.EntityManagerFactory;
+import javax.persistence.Persistence;
+
 public class Main {
     public static void main(String[] args) {
-        Pessoa p1 = new Pessoa(1, "Carlos da Silva", "carlos@gmail.com");
-        Pessoa p2 = new Pessoa(2, "Joaquim Torres", "joaquim@gmail.com");
-        Pessoa p3 = new Pessoa(3, "Ana Maria", "ana@gmail.com");
-        System.out.println(p1);
-        System.out.println(p2);
-        System.out.println(p3);
+
+        EntityManagerFactory entityManagerFactory = Persistence.createEntityManagerFactory("exemplo-jpa");
+        EntityManager entityManager = entityManagerFactory.createEntityManager();
+
+        Pessoa pessoa = entityManager.find(Pessoa.class, 2);
+
+        entityManager.getTransaction().begin();
+
+        entityManager.remove(pessoa);
+
+        entityManager.getTransaction().commit();
+
+        System.out.println("Done! ");
+
+        entityManager.close();
+        entityManagerFactory.close();
     }
 }
